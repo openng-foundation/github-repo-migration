@@ -1,0 +1,44 @@
+{
+  "name": "github-repo-migration",
+  "version": "1.0.0",
+  "description": "Migrate GitHub repositories with open issues, PRs, and comments — supports history rewriting",
+  "type": "module",
+  "bin": {
+    "github-repo-migration": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "doctor": "node dist/cli.js doctor",
+    "migrate:export": "node dist/cli.js export",
+    "migrate:git": "node dist/cli.js git",
+    "migrate:remap": "node dist/cli.js remap",
+    "migrate:import": "node dist/cli.js import",
+    "migrate:all": "node dist/cli.js all",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "github",
+    "migration",
+    "issues",
+    "pull-requests"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@octokit/graphql": "^9.0.3",
+    "@octokit/plugin-throttling": "^11.0.3",
+    "@octokit/rest": "^22.0.1",
+    "commander": "^14.0.3",
+    "dotenv": "^17.2.3",
+    "simple-git": "^3.30.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.3",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.16"
+  }
+}
